@@ -41,7 +41,7 @@ Each reward definition includes editable data such as:
 - Base amount
 - Whether the reward amount scales with tier
 
-A tier value was added to reward definitions because the assignment expects rewards to get better as the player progresses through zones. Instead of hard-coding every zone’s reward list manually, rewards are grouped by tier and selected according to the current zone progress.
+A tier value was added to reward definitions because the assignment expects rewards to get better as the player progresses through zones. Instead of hard-coding every zone's reward list manually, rewards are grouped by tier and selected according to the current zone progress.
 
 This gives the project an editable reward progression structure:
 
@@ -53,13 +53,7 @@ This gives the project an editable reward progression structure:
 
 The current demo uses a simple tier-based selection approach. Early zones mostly use lower-tier rewards, while later zones can introduce stronger rewards. Super Zones prefer higher quality rewards and do not include bombs.
 
-Reward amounts are also calculated with a simple scalable logic. The amount is based on:
-
-- Reward base amount
-- Current zone tier
-- A small random range
-
-This keeps later zones more valuable while keeping the system easy to understand and tune.
+Reward amounts are calculated with a scalable logic based on the reward's base amount and the current zone. The scaling is intentionally more aggressive in the later version of the demo so that progression feels more rewarding. Safe Zones apply an additional reward amount bonus, while Super Zones apply a much stronger bonus to make Golden Spins feel more valuable.
 
 The exact reward table and economy values of the original game were not provided, so this system was designed to be configurable rather than fixed. A production version could later replace this with a detailed reward table, weighted probabilities, or backend-driven economy configuration.
 
@@ -88,7 +82,7 @@ The player can either:
 - Give Up and restart the run
 - Revive and continue from the next zone
 
-The revive button displays a gold cost, and this cost increases as the run progresses. However, the demo does not include a real player account, wallet, inventory, backend, or persistent save system.
+The revive button displays a gold cost, and this cost increases as the run progresses and with repeated revive usage. However, the demo does not include a real player account, wallet, inventory, backend, or persistent save system.
 
 Because of that, the revive cost is shown as a demo mechanic but is not deducted from a real balance.
 
@@ -114,6 +108,22 @@ The reveal panel itself is built in the Unity UI hierarchy, so the visual design
 
 ---
 
+## Run Summary Panel
+
+When a run ends, the game shows a summary panel before resetting.
+
+This panel is shown in three cases:
+
+- The player exits and collects rewards.
+- The player hits a bomb and chooses Give Up.
+- The player completes the final zone.
+
+The summary panel displays the rewards collected during that run using a separate reward card prefab. After the player presses Continue, the existing reset flow starts a new run.
+
+This avoids an abrupt reset and gives the player clearer feedback about what was earned before the run ends.
+
+---
+
 ## UI And Aspect Ratio Notes
 
 The UI was designed as a landscape mobile layout.
@@ -124,7 +134,9 @@ The main layout is divided into clear areas:
 - Rewards panel on the left
 - Wheel in the center
 - Safe/Super zone indicators on the right
-- Modal panels for bomb, exit confirmation, and reward reveal
+- Modal panels for bomb, exit confirmation, reward reveal, and run summary
+
+A layered background was added using the provided UI/VFX assets. The center glow helps separate the wheel from the background, and a lightweight shine effect is shown during wheel rotation to improve spin feedback without adding external assets.
 
 The layout was tested in:
 
@@ -134,7 +146,7 @@ The layout was tested in:
 
 Screenshots are included in the repository under:
 
-`Docs/Screenshots`
+`Docs/Screenshots/20x9`, `Docs/Screenshots/16x9`, and `Docs/Screenshots/4x3`
 
 The final Android build is locked to landscape orientation to keep the intended composition consistent on real devices.
 
